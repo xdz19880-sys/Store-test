@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | متجري الإلكتروني</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Login Section -->
+    <section id="login-section">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h2>تسجيل دخول المسؤول</h2>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">البريد الإلكتروني</label>
+                        <input type="email" id="username" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">كلمة المرور</label>
+                        <input type="password" id="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn-primary">دخول <i class="fas fa-arrow-left"></i></button>
+                </form>
+                <p class="login-note">
+                    <a href="index.html"><i class="fas fa-home"></i> العودة للمتجر</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Content -->
+    <section id="admin-content" style="display: none;">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="logo">
+                <i class="fas fa-cog"></i>
+                <span>لوحة التحكم</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-store"></i> المتجر</a>
+                <button id="logout-btn" class="btn-nav btn-danger">
+                    <i class="fas fa-sign-out-alt"></i> خروج
+                </button>
+            </nav>
+        </header>
+
+        <div class="container">
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <div class="stat-value" id="stat-sales">0 دج</div>
+                    <div class="stat-label">إجمالي المبيعات</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div class="stat-value" id="stat-orders">0</div>
+                    <div class="stat-label">عدد الطلبات</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-value" id="stat-pending">0</div>
+                    <div class="stat-label">قيد الانتظار</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-value" id="stat-delivered">0</div>
+                    <div class="stat-label">تم التوصيل</div>
+                </div>
+            </div>
+
+            <!-- Admin Panel -->
+            <div class="admin-panel">
+                <!-- Add Product -->
+                <div class="panel-card">
+                    <h3><i class="fas fa-plus-circle"></i> إضافة منتج جديد</h3>
+                    <form id="add-product-form">
+                        <input type="hidden" id="edit-product-id">
+                        <div class="form-group">
+                            <label for="prod-name">اسم المنتج *</label>
+                            <input type="text" id="prod-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-price">السعر (دج) *</label>
+                            <input type="number" id="prod-price" class="form-control" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prod-category">التصنيف</label>
+                                <select id="prod-category" class="form-control">
+                                    <option value="electronics">إلكترونيات</option>
+                                    <option value="fashion">أزياء</option>
+                                    <option value="home">المنزل</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-stock">الكمية المتوفرة</label>
+                                <input type="number" id="prod-stock" class="form-control" min="0" step="1" value="0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-desc">الوصف</label>
+                            <textarea id="prod-desc" class="form-control" rows="4"></textarea>
+                        </div>
+                        <label class="admin-checkbox"><input type="checkbox" id="prod-featured"> عرض كمنتج مميز</label>
+                        <div class="form-group">
+                            <label for="prod-image-files">رفع صور المنتج من الجهاز</label>
+                            <input type="file" id="prod-image-files" class="form-control" accept="image/*" multiple>
+                            <small class="field-hint">JPG / PNG / WEBP — الحد الأقصى 5MB للصورة. يتم رفع الصور إلى Firebase Storage.</small>
+                            <div id="image-upload-preview" class="image-upload-preview"></div>
+                            <label>أو أضف روابط صور خارجية</label>
+                            <div id="images-container"></div>
+                            <button type="button" class="btn-secondary" onclick="addImageField()"><i class="fas fa-plus"></i> إضافة رابط صورة</button>
+                        </div>
+                        <button type="submit" class="btn-primary">حفظ المنتج</button>
+                    </form>
+                </div>
+
+                <!-- Products List -->
+                <div class="panel-card">
+                    <h3><i class="fas fa-box"></i> المنتجات الحالية</h3>
+                    <div id="admin-products-list"></div>
+                </div>
+            </div>
+
+            <!-- Live notifications -->
+            <div class="panel-card notification-settings">
+                <div><h3><i class="fas fa-bell"></i> إشعارات الطلبات الجديدة</h3><p class="field-hint">تظهر إشعارات فورية عندما تصل طلبات جديدة واللوحة مفتوحة.</p></div>
+                <button id="enable-notifications-btn" type="button" class="btn-secondary"><i class="fas fa-bell"></i> تفعيل إشعارات المتصفح</button>
+                <span id="notification-status" class="status-pill">غير مفعّلة</span>
+            </div>
+
+            <!-- Customers Section -->
+            <div class="panel-card" id="customers-panel">
+                <div class="panel-header"><h3><i class="fas fa-users"></i> الزبائن وسجل مشترياتهم</h3><span id="customers-count" class="status-pill">0 زبون</span></div>
+                <input id="customers-search" class="form-control" type="search" placeholder="ابحث باسم الزبون أو رقم الهاتف...">
+                <div class="table-responsive"><table><thead><tr><th>الزبون</th><th>الهاتف</th><th>عدد الطلبات</th><th>إجمالي المشتريات</th><th>آخر طلب</th><th>السجل</th></tr></thead><tbody id="customers-table-body"></tbody></table></div>
+                <div id="customer-history" class="customer-history" hidden></div>
+            </div>
+
+            <!-- Orders Section -->
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h3><i class="fas fa-inbox"></i> الطلبات الواردة</h3>
+                    <button id="export-btn" class="btn-secondary">
+                        <i class="fas fa-download"></i> تصدير CSV
+                    </button>
+                </div>
+                <div class="orders-toolbar">
+                    <input id="orders-search" class="form-control" type="search" placeholder="ابحث بالزبون أو الهاتف أو المنتج...">
+                    <select id="orders-status-filter" class="form-control">
+                        <option value="all">كل الحالات</option>
+                        <option value="جديد">جديد</option>
+                        <option value="مؤكد">مؤكد</option>
+                        <option value="في التوصيل">في التوصيل</option>
+                        <option value="تم التوصيل">تم التوصيل</option>
+                        <option value="ملغي">ملغي</option>
+                    </select>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المنتج</th>
+                                <th>الزبون</th>
+                                <th>الولاية</th>
+                                <th>الإجمالي</th>
+                                <th>الحالة</th>
+                                <th>التاريخ</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edit Order Modal -->
+    <div class="modal" id="order-edit-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeEditModal()">&times;</button>
+            <h2><i class="fas fa-edit"></i> تعديل تفاصيل الطلب</h2>
+            <form id="edit-order-form">
+                <input type="hidden" id="edit-order-id">
+                <div class="form-group">
+                    <label for="edit-status">حالة الطلب</label>
+                    <select id="edit-status" class="form-control">
+                        <option value="جديد">جديد</option>
+                        <option value="مؤكد">مؤكد</option>
+                        <option value="في التوصيل">في التوصيل</option>
+                        <option value="تم التوصيل">تم التوصيل</option>
+                        <option value="ملغي">ملغي</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-fname">الاسم</label>
+                        <input type="text" id="edit-fname" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-lname">اللقب</label>
+                        <input type="text" id="edit-lname" class="form-control">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-phone">الهاتف</label>
+                    <input type="tel" id="edit-phone" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="edit-wilaya">الولاية</label>
+                    <input type="text" id="edit-wilaya" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="edit-address">العنوان</label>
+                    <textarea id="edit-address" class="form-control" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">حفظ التعديلات</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجري الإلكتروني | الرئيسية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="أفضل متجر إلكتروني في الجزائر - تسوق بأفضل الأسعار">
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-shopping-bag"></i>
+            <span>متجري</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="active">الرئيسية</a>
+            <a href="#products">المنتجات</a>
+            <a href="#categories">التصنيفات</a>
+            <a href="admin.html" class="btn-nav">
+                <i class="fas fa-cog"></i> لوحة التحكم
+            </a>
+        </nav>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="index.html">الرئيسية</a>
+        <a href="#products">المنتجات</a>
+        <a href="#categories">التصنيفات</a>
+        <a href="admin.html">لوحة التحكم</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>أهلاً بك في متجرنا الإلكتروني</h1>
+            <p>اكتشف منتجات مختارة بعناية، اطلب بسهولة وادفع عند الاستلام في ولايتك.</p>
+            <a href="#products" class="btn-hero">تسوق الآن <i class="fas fa-arrow-left"></i></a>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">جميع التصنيفات</h2>
+            <div class="category-grid">
+                <div class="category-card" data-category="all">
+                    <i class="fas fa-th-large"></i>
+                    <span>الكل</span>
+                </div>
+                <div class="category-card" data-category="electronics">
+                    <i class="fas fa-laptop"></i>
+                    <span>إلكترونيات</span>
+                </div>
+                <div class="category-card" data-category="fashion">
+                    <i class="fas fa-tshirt"></i>
+                    <span>أزياء</span>
+                </div>
+                <div class="category-card" data-category="home">
+                    <i class="fas fa-home"></i>
+                    <span>المنزل</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">المنتجات المميزة</h2>
+            
+            <!-- Search & Filter -->
+            <div class="controls-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="product-search" class="search-input" placeholder="ابحث عن منتج...">
+                </div>
+                <select id="category-filter" class="filter-select">
+                    <option value="all">جميع التصنيفات</option>
+                    <option value="electronics">إلكترونيات</option>
+                    <option value="fashion">أزياء</option>
+                    <option value="home">المنزل</option>
+                </select>
+                <select id="sort-select" class="filter-select">
+                    <option value="newest">الأحدث</option>
+                    <option value="price-low">السعر: من الأقل للأعلى</option>
+                    <option value="price-high">السعر: من الأعلى للأقل</option>
+                </select>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>توصيل سريع</h3>
+                    <p>توصيل إلى 58 ولاية حسب السعر والمدة المتفق عليهما</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>دفع آمن</h3>
+                    <p>الدفع عند الاستلام بضمان كامل</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>دعم فني</h3>
+                    <p>فريق دعم متاح 24/7 لمساعدتك</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-undo"></i>
+                    <h3>استرجاع سهل</h3>
+                    <p>سياسة استرجاع مرنة خلال 7 أيام</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>متجري الإلكتروني</h3>
+                    <p>أفضل وجهة للتسوق الإلكتروني في الجزائر</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <a href="index.html">الرئيسية</a>
+                    <a href="#products">المنتجات</a>
+                    <a href="admin.html">لوحة التحكم</a>
+                </div>
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <p><i class="fas fa-phone"></i> +213 550 000 000</p>
+                    <p><i class="fas fa-envelope"></i> contact@mystore.dz</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© <span id="current-year">2026</span> جميع الحقوق محفوظة لمتجري الإلكتروني</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/213550000000" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>document.getElementById("current-year")?.replaceChildren(String(new Date().getFullYear()));</script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

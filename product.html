@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج | متجري الإلكتروني</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-shopping-bag"></i>
+            <span>متجري</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html"><i class="fas fa-arrow-right"></i> عودة للمتجر</a>
+        </nav>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="index.html">الرئيسية</a>
+        <a href="#products">المنتجات</a>
+    </div>
+
+    <!-- Product Detail -->
+    <section class="product-detail-section">
+        <div class="container">
+            <div class="product-detail" id="product-detail-container">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="p-img" src="" alt="صورة المنتج">
+                    </div>
+                    <div class="thumbnail-gallery" id="thumbnail-gallery"></div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <div class="product-badge" id="product-badge">جديد</div>
+                    <h1 id="p-title">اسم المنتج</h1>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span>(4.5/5)</span>
+                    </div>
+                    <div class="product-price" id="p-price">0 دج</div>
+                    <input type="hidden" id="base-price" value="0">
+                    
+                    <div class="product-desc">
+                        <h3><i class="fas fa-info-circle"></i> وصف المنتج</h3>
+                        <p id="p-desc" class="auto-lang">وصف المنتج سيظهر هنا...</p>
+                        <span class="lang-indicator" id="lang-indicator"></span>
+                    </div>
+
+                    <div class="product-features">
+                        <h3><i class="fas fa-check-circle"></i> المميزات</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> الدفع عند الاستلام</li>
+                            <li><i class="fas fa-check"></i> تأكيد الطلب هاتفياً</li>
+                            <li><i class="fas fa-check"></i> تفاصيل التوصيل تظهر قبل التأكيد</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Form -->
+            <div class="order-section" id="order-section">
+                <div class="order-form-container">
+                    <h2><i class="fas fa-shopping-cart"></i> إتمام الطلب</h2>
+                    <form id="order-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fname">الاسم *</label>
+                                <input type="text" id="fname" class="form-control" required placeholder="أدخل اسمك">
+                            </div>
+                            <div class="form-group">
+                                <label for="lname">اللقب *</label>
+                                <input type="text" id="lname" class="form-control" required placeholder="أدخل لقبك">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">رقم الهاتف *</label>
+                                <input type="tel" id="phone" class="form-control" required placeholder="05XXXXXXXX" pattern="0[567][0-9]{8}">
+                            </div>
+                            <div class="form-group">
+                                <label for="wilaya">الولاية *</label>
+                                <select id="wilaya" class="form-control" required>
+                                    <option value="">اختر الولاية</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">العنوان بالتفصيل *</label>
+                            <textarea id="address" class="form-control" rows="3" required placeholder="العنوان الكامل للتوصيل"></textarea>
+                        </div>
+
+                        <div class="order-summary">
+                            <div class="summary-row">
+                                <span>سعر المنتج:</span>
+                                <span id="summary-product-price">0 دج</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>سعر التوصيل:</span>
+                                <span id="summary-delivery-price">0 دج</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>الإجمالي للدفع:</span>
+                                <span id="total-price">0 دج</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-order">
+                            <i class="fas fa-rocket"></i> تأكيد الطلب الآن 🚀
+                        </button>
+
+                        <p class="form-note">
+                            <i class="fas fa-shield-alt"></i> الدفع عند الاستلام - لا حاجة للدفع المسبق
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeSuccessModal()">&times;</button>
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>تم استلام طلبك!</h2>
+            <p>شكراً لك، سيتصل بك فريقنا قريباً لتأكيد الطلب.</p>
+            <a href="index.html" class="btn-primary">العودة للرئيسية</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 جميع الحقوق محفوظة لمتجري الإلكتروني</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/213550000000" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
